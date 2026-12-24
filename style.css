@@ -1,0 +1,83 @@
+:root {
+  --page: #f6fbfd;
+  --text: #062531;
+  --muted: #385b6a;
+  --link: #066482;
+  --line: #bad6e4;
+  --band-top: #066d8e;
+  --band-bottom: #013648;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #031922;
+    --text: #f3f8fa;
+    --muted: #afc1ca;
+    --link: #79c3e3;
+    --line: #254a5a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header {
+  background: linear-gradient(var(--band-top), var(--band-bottom));
+  color: #fff;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.25rem;
+  padding-block: .75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-right: auto;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand img { display: block; width: 2.5rem; height: 2.5rem; }
+
+header a { color: #fff; padding-block: .6rem; }
+header a.brand { padding-block: 0; text-decoration: none; }
+nav { display: flex; gap: 1.25rem; }
+nav a { text-decoration: none; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-offset: .35em; }
+
+main.wrap { padding-block: 2rem 3rem; }
+
+h1 { margin: 0 0 .5rem; font-size: 2rem; line-height: 1.2; text-wrap: balance; }
+h2 { margin: 2.25rem 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+h3 { margin: 1.5rem 0 .25rem; font-size: 1.0625rem; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.25rem; }
+li { margin-bottom: .4rem; }
+
+main a { color: var(--link); text-underline-offset: .15em; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); }
+footer p { margin: 0; padding-block: 1.25rem; font-size: .9375rem; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 2px; }
